@@ -1,0 +1,29 @@
+table d_desenvolvedor
+	lineageTag: 70bcffd0-b755-436c-a274-94ac9fa98f0a
+
+	column desenvolvedor_principal
+		dataType: string
+		lineageTag: 120b0a94-0727-48f8-a10a-701be76cb11f
+		summarizeBy: none
+		sourceColumn: desenvolvedor_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_desenvolvedor = m
+		mode: import
+		source =
+				let
+				    Origem = steam,
+				    Colunas = Table.SelectColumns(Origem, {"desenvolvedor_principal"}),
+				    // Ignora maiúsculas/minúsculas, como o Power BI faz nas relações.
+				    // Sem isso, "Valve" e "valve" duplicariam e a relação 1:N falharia.
+				    Unicos = Table.Distinct(Colunas, {{"desenvolvedor_principal", Comparer.OrdinalIgnoreCase}}),
+				    SemNulos = Table.SelectRows(Unicos, each [desenvolvedor_principal] <> null and [desenvolvedor_principal] <> ""),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(SemNulos,{{"desenvolvedor_principal", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

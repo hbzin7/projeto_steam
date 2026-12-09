@@ -1,0 +1,7 @@
+role Multiplataforma
+	modelPermission: read
+
+	tablePermission steam = [perfil_plataforma] == "Multiplataforma"
+
+	annotation PBI_Id = 9a3d9efec0c64ba4935143f921c4c471
+

@@ -1,0 +1,7 @@
+role 'Apenas Windows'
+	modelPermission: read
+
+	tablePermission steam = [perfil_plataforma] == "Apenas Windows"
+
+	annotation PBI_Id = baa14ef736464b7faafbdd8c9bbd1e20
+

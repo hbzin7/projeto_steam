@@ -1,0 +1,28 @@
+table d_faixa_preco
+	lineageTag: 92d6a9bd-6646-4a19-9646-1eee61c94161
+
+	column desenvolvedor_principal
+		dataType: string
+		lineageTag: bb6e473b-2873-44cc-a340-fd38161404dc
+		summarizeBy: none
+		sourceColumn: desenvolvedor_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_faixa_preco = m
+		mode: import
+		source =
+				let
+				    Origem = steam,
+				    Colunas = Table.SelectColumns(Origem, {"desenvolvedor_principal"}),
+				    // Ignora maiúsculas/minúsculas, como o Power BI faz nas relações.
+				    // Sem isso, "Valve" e "valve" duplicariam e a relação 1:N falharia.
+				    Unicos = Table.Distinct(Colunas, {{"desenvolvedor_principal", Comparer.OrdinalIgnoreCase}}),
+				    SemNulos = Table.SelectRows(Unicos, each [desenvolvedor_principal] <> null and [desenvolvedor_principal] <> "")
+				in
+				    SemNulos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

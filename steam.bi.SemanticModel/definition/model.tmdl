@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["steam","_Medidas","d_faixa_preco","d_plataforma","d_desenvolvedor"]
+
+ref table steam
+ref table d_calendario
+ref table _Medidas
+ref table d_faixa_preco
+ref table d_plataforma
+ref table d_desenvolvedor
+
+ref role 'Apenas Windows'
+ref role Multiplataforma
+
+ref cultureInfo pt-BR
+

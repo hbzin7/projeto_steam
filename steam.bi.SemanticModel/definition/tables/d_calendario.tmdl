@@ -1,0 +1,100 @@
+table d_calendario
+	lineageTag: a4d73e2f-b76a-4004-9c2c-3277a47b6bbe
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 7ee58339-dec9-48fa-a5df-7184998d16df
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		formatString: 0
+		lineageTag: b5156d97-a223-4568-b170-5827d6a0d0de
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre_num
+		formatString: 0
+		lineageTag: 19cd2013-9fe6-4bd4-b005-c27ebf912054
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [trimestre_num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		lineageTag: 146b6bd2-5ed9-45dd-8c2d-b89bd9dcddb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_num
+		formatString: 0
+		lineageTag: 0a1808f9-1149-4574-b636-ea1ab29c3f18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes_num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_nome
+		lineageTag: d68690e9-e431-4663-8bac-ad5d6a298d5e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes_nome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		lineageTag: f98e409e-a64b-490f-927e-68afb21a8977
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ano_mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column janela_lancamento
+		lineageTag: 9c3a4c04-7273-442a-af05-d0ab48be6288
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [janela_lancamento]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_calendario = calculated
+		mode: import
+		source =
+				
+				VAR DataMin = MIN ( steam[release_date] )
+				VAR DataMax = MAX ( steam[release_date] )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( DataMin, DataMax ),
+				    "ano", YEAR ( [Date] ),
+				    "trimestre_num", QUARTER ( [Date] ),
+				    "trimestre", "T" & QUARTER ( [Date] ),
+				    "mes_num", MONTH ( [Date] ),
+				    "mes_nome", FORMAT ( [Date], "mmm", "pt-PT" ),
+				    "ano_mes", FORMAT ( [Date], "yyyy-MM" ),
+				    "janela_lancamento",
+				        SWITCH (
+				            TRUE (),
+				            MONTH ( [Date] ) IN { 1, 2, 3 }, "Q1 - Início de Ano",
+				            MONTH ( [Date] ) IN { 4, 5, 6 }, "Q2 - Primavera/Meio do Ano",
+				            MONTH ( [Date] ) IN { 7, 8, 9 }, "Q3 - Verão / Pré-Outono",
+				            "Q4 - Pico / Fim de Ano"
+				        )
+				)
+
+	annotation PBI_Id = edb0884c36c742918b486cb1408a1f9b
+

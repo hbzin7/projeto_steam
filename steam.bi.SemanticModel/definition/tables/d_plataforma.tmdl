@@ -1,0 +1,27 @@
+table d_plataforma
+	lineageTag: c60db713-7466-4d03-b52f-960dd9c41095
+
+	column perfil_plataforma
+		dataType: string
+		lineageTag: 5e552046-b162-43ff-b018-b5aafaeb2653
+		summarizeBy: none
+		sourceColumn: perfil_plataforma
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_plataforma = m
+		mode: import
+		source =
+				let
+				    Origem = steam,
+				    Colunas = Table.SelectColumns(Origem, {"perfil_plataforma"}),
+				    Unicos = Table.Distinct(Colunas),
+				    SemNulos = Table.SelectRows(Unicos, each [perfil_plataforma] <> null),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(SemNulos,{{"perfil_plataforma", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

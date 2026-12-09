@@ -1,0 +1,84 @@
+table _Medidas
+	lineageTag: 3bc9f73c-59a0-4b5d-8d34-3fc43a7afa16
+
+	measure 'Total de Jogos' = COUNTROWS(steam)
+		formatString: 0
+		lineageTag: 43827e99-2f7b-4826-8ccd-617e3e7e6dc0
+
+	measure 'Total de Avaliações' = SUM ( steam[total_avaliacoes] )
+		formatString: 0
+		lineageTag: 81111e01-1fbc-403c-bbf2-b82156eaa924
+
+	measure 'Avaliações Positivas' = SUM ( steam[positive_ratings] )
+		formatString: 0
+		lineageTag: 160f66a6-9ed0-451f-aa9e-2637d1ca38cd
+
+	measure 'Avaliações Negativas' = SUM ( steam[negative_ratings] )
+		formatString: 0
+		lineageTag: e6ebc301-faa7-475f-a900-b24c0c4b9f54
+
+	measure 'Taxa de Aprovação %' = DIVIDE ( [Avaliações Positivas], [Total de Avaliações], 0 )
+		lineageTag: 33e2f0db-fff8-4a18-9af2-66278e7324f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço Médio' = AVERAGE ( steam[price] )
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: f99ae07a-8ae9-484d-979d-de479c01980f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Preço Mediano' = MEDIAN ( steam[price] )
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 916a0118-c22b-4ec3-8f67-f6d8c79721c2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Jogos Gratuitos' = CALCULATE ( [Total de Jogos], steam[price] = 0 )
+		formatString: 0
+		lineageTag: 7d278913-50f0-4458-a01c-a05fec5b32f5
+
+	measure '% Jogos Gratuitos' = DIVIDE ( [Jogos Gratuitos], [Total de Jogos], 0 )
+		lineageTag: 87545cad-aaad-46d7-8963-d4282db94f02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Jogos Multiplataforma' = CALCULATE ( [Total de Jogos], CONTAINSSTRING ( steam[perfil_plataforma], "Multiplataforma" ) )
+		formatString: 0
+		lineageTag: c2ddf48d-f3b5-4417-83d9-e2bccb44e20e
+
+	measure '% Multiplataforma' = DIVIDE ( [Jogos Multiplataforma], [Total de Jogos], 0 )
+		lineageTag: 7f5bb4a3-11c4-4906-9e09-f8440f63b71f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Média Avaliações por Jogo' = DIVIDE ( [Total de Avaliações], [Total de Jogos], 0 )
+		lineageTag: bbbfa092-b2bb-47cd-80be-0ebd176866be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Jogos Q4' = CALCULATE ( [Total de Jogos], d_calendario[janela_lancamento] = "Q4 - Pico / Fim de Ano" )
+		formatString: 0
+		lineageTag: a90ccdc9-c9dd-43c1-9080-b8c6c54fabd2
+
+	column 'Coluna 1'
+		dataType: string
+		lineageTag: dcd367dd-de48-40f6-8a28-0229ac8f313b
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

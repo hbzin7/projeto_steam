@@ -1,0 +1,16 @@
+relationship 345d5aa6-8feb-7f3e-0c19-d79a3f9e11d8
+	fromColumn: steam.release_date
+	toColumn: d_calendario.Date
+
+relationship AutoDetected_3fd12dc0-6feb-4352-9b59-81cfc5eca93f
+	fromColumn: steam.perfil_plataforma
+	toColumn: d_plataforma.perfil_plataforma
+
+relationship AutoDetected_f47309a7-da1e-4c77-8e31-0f366752957e
+	fromColumn: steam.desenvolvedor_principal
+	toColumn: d_faixa_preco.desenvolvedor_principal
+
+relationship AutoDetected_068472a1-42a6-43ea-8a9b-d62f7bfbce5c
+	fromColumn: steam.desenvolvedor_principal
+	toColumn: d_desenvolvedor.desenvolvedor_principal
+

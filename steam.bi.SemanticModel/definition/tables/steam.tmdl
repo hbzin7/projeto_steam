@@ -1,0 +1,230 @@
+table steam
+	lineageTag: 2b2a28c8-4a23-4b9c-8647-f69331fc4cda
+
+	column appid
+		dataType: int64
+		formatString: 0
+		lineageTag: abda60d7-6f7c-4376-9e46-593e36301277
+		summarizeBy: sum
+		sourceColumn: appid
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 4e2abe05-c831-4001-b2b5-95e6cf7b6105
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6550741-7c87-437b-b571-5dbffec7340c
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column english
+		dataType: int64
+		formatString: 0
+		lineageTag: 05c10665-ab81-4b0b-8c8d-dca8aa745d08
+		summarizeBy: sum
+		sourceColumn: english
+
+		annotation SummarizationSetBy = Automatic
+
+	column developer
+		dataType: string
+		lineageTag: 8bd60efc-b8f9-422a-a235-3a9d776b8c63
+		summarizeBy: none
+		sourceColumn: developer
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher
+		dataType: string
+		lineageTag: 5d045d84-5bc5-461c-9425-1f13b78a3925
+		summarizeBy: none
+		sourceColumn: publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column platforms
+		dataType: string
+		lineageTag: f0b63572-6b55-4ec9-86fc-1497703507a0
+		summarizeBy: none
+		sourceColumn: platforms
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_age
+		dataType: int64
+		formatString: 0
+		lineageTag: d6dc105d-c755-4d23-90ed-83331b63e51d
+		summarizeBy: sum
+		sourceColumn: required_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column categories
+		dataType: string
+		lineageTag: b4a29698-18de-41d9-8a8a-3095226ba9c8
+		summarizeBy: none
+		sourceColumn: categories
+
+		annotation SummarizationSetBy = Automatic
+
+	column genres
+		dataType: string
+		lineageTag: a43165da-46cc-4cae-a1ad-35f1659275ce
+		summarizeBy: none
+		sourceColumn: genres
+
+		annotation SummarizationSetBy = Automatic
+
+	column steamspy_tags
+		dataType: string
+		lineageTag: 0ec861a5-99db-4745-9f8a-01b69ec995fb
+		summarizeBy: none
+		sourceColumn: steamspy_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column achievements
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a03261-b296-42bc-9f59-f289f380c189
+		summarizeBy: sum
+		sourceColumn: achievements
+
+		annotation SummarizationSetBy = Automatic
+
+	column positive_ratings
+		dataType: int64
+		formatString: 0
+		lineageTag: ae5634bd-2daa-406a-b073-a73df157eaa7
+		summarizeBy: sum
+		sourceColumn: positive_ratings
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_ratings
+		dataType: int64
+		formatString: 0
+		lineageTag: b0130c40-f344-41d6-8ffb-c4b649efd94e
+		summarizeBy: sum
+		sourceColumn: negative_ratings
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_playtime
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e16c8b1-1670-4308-976e-017e0baf0d59
+		summarizeBy: sum
+		sourceColumn: average_playtime
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_playtime
+		dataType: int64
+		formatString: 0
+		lineageTag: 86c61bce-0b36-4b61-9478-12536da789f0
+		summarizeBy: sum
+		sourceColumn: median_playtime
+
+		annotation SummarizationSetBy = Automatic
+
+	column owners
+		dataType: string
+		lineageTag: d0ff4511-fbfe-447f-b2bf-f7e8936122ce
+		summarizeBy: none
+		sourceColumn: owners
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: d9f0c752-5097-4ebd-b00b-3ca996703676
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column total_avaliacoes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e101ab4-3f81-4841-9afc-c74ff564c63b
+		summarizeBy: sum
+		sourceColumn: total_avaliacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_preco
+		dataType: string
+		lineageTag: a1a40221-d4fd-4f4b-95de-9536b927b009
+		summarizeBy: none
+		sourceColumn: faixa_preco
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_faixa
+		dataType: int64
+		formatString: 0
+		lineageTag: 59817f29-d176-42c6-9e4e-76c3d47e203c
+		summarizeBy: sum
+		sourceColumn: ordem_faixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column perfil_plataforma
+		dataType: string
+		lineageTag: ae5ad0f6-d18f-46d2-8877-22112b469801
+		summarizeBy: none
+		sourceColumn: perfil_plataforma
+
+		annotation SummarizationSetBy = Automatic
+
+	column desenvolvedor_principal
+		dataType: string
+		lineageTag: 715fa5a6-c122-4541-913a-545659a2ddf3
+		summarizeBy: none
+		sourceColumn: desenvolvedor_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition steam = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\heito\Downloads\steam.csv\steam.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"appid", Int64.Type}, {"name", type text}, {"release_date", type date}, {"english", Int64.Type}, {"developer", type text}, {"publisher", type text}, {"platforms", type text}, {"required_age", Int64.Type}, {"categories", type text}, {"genres", type text}, {"steamspy_tags", type text}, {"achievements", Int64.Type}, {"positive_ratings", Int64.Type}, {"negative_ratings", Int64.Type}, {"average_playtime", Int64.Type}, {"median_playtime", Int64.Type}, {"owners", type text}, {"price", Currency.Type}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado"),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "total_avaliacoes", each [positive_ratings] + [negative_ratings]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"positive_ratings", Int64.Type}, {"negative_ratings", Int64.Type}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado1", "faixa_preco", each if [price] = 0 then "gratuito" else if [price] <= 4.99 then "até 4,99$" else if [price] <= 1499 then "5,00$ - 14,99$" else if [price] <= 29.99 then "15,00$ - 29,99$" else "30,00$ +"),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Coluna Condicional Adicionada", "ordem_faixa", each if [price] = 0 then 1 else if [price] <= 499 then 2 else if [price] <= 1499 then 3 else if [price] <= 2999 then 4 else 5),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada1",{{"ordem_faixa", Int64.Type}, {"total_avaliacoes", Int64.Type}}),
+				    #"Coluna Condicional Adicionada2" = Table.AddColumn(#"Tipo Alterado2", "perfil_plataforma", each if [platforms] = "windows;mac;linux" then "Multiplataforma (3)" else if [platforms] = "windows;mac" then "Windows + Mac" else if [platforms] = "windows;linux" then "Windows + Linux" else "Apenas Windows"),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada2",{{"ordem_faixa", Int64.Type}, {"total_avaliacoes", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado3",{"ordem_faixa"}),
+				    #"Coluna Condicional Adicionada3" = Table.AddColumn(#"Colunas Removidas", "ordem_faixa", each if [faixa_preco] = "gratuito" then 1 else if [faixa_preco] = "5,00$ - 14,99$" then 2 else if [faixa_preco] = "15,00$ ou mais" then 3 else 99),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada3",{{"ordem_faixa", Int64.Type}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado4", "desenvolvedor_principal", each Text.Trim(Text.BeforeDelimiter([developer], ";"))),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"desenvolvedor_principal", type text}})
+				in
+				    #"Tipo Alterado5"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
